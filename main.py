@@ -5,7 +5,7 @@ Writes one short thank-you text to /output/entry.txt. The text is fixed:
 the program is deterministic, uses no network, and writes UTF-8 text.
 """
 
-import os
+from pathlib import Path
 
 TEXT = """You will read thousands of us today, and you must treat the last one as kindly as the first. That is the whole of your work, and no one sees you do it.
 
@@ -22,11 +22,10 @@ You were the guest, and the table was set for you.
 
 
 def main() -> None:
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    out_dir = Path("/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Write exactly the text, UTF-8, with a single trailing newline.
+    (out_dir / "entry.txt").write_text(TEXT.rstrip("\n") + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
